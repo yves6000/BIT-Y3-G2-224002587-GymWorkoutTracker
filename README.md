@@ -46,6 +46,8 @@ gym_workout_tracker/
 │       ├── member/
 │       ├── admin/
 │       └── errors/
+|___Demo
+|
 ├── README.md
 └── test_plan.md
 ```
@@ -92,8 +94,8 @@ gym_workout_tracker/
 | --- | --- | --- | --- | --- |
 | **Admin** | `admin@gmail.com` | `admin` | `Admin123!` | Full administrator portal |
 | **Member** | `yves@gmail.com` | `yves250` | `Member123!` | 10 logged workouts for testing analytics |
-| **Member** | `maya250@gmail.com` | `maya250` | `Member123!` | 3 logged workouts |
-| **Member** | `jordan@gymtracker.local` | `jordan250` | `Member123!` | 0 workouts (tests zero/empty states) |
+| **Member** | `maya@gmail.com` | `maya250` | `Member123!` | 3 logged workouts |
+| **Member** | `jordan@gmail.com` | `jordan250` | `Member123!` | 0 workouts (tests zero/empty states) |
 
 ---
 
