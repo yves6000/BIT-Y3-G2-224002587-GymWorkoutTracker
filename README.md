@@ -119,4 +119,4 @@ For security, public self-registration (`/register`) always creates accounts wit
 
 ## Goal-Setting Feature & Core Schema Note
 
-The **Weekly & Monthly Targets** widget on the Member Home and Progress pages compares your chosen targets against **real workout counts** queried from `workouts`. Targets are stored transparently in your active PHP session and browser `localStorage` so the four core tables (`users`, `exercises`, `workouts`, `workout_sets`) remain strictly unchanged.
+The **Weekly & Monthly Targets** widget on the Member Home and Progress pages compares your chosen targets against **real workout counts** queried from `workouts`. Targets are stored transparently in your active PHP session and browser `localStorage` so the four core tables (`users`, `exercises`, `workouts`, `workout_sets`) remain strictly unchanged."# BIT-Y3-G2-224002587-GymWorkoutTracker" 
