@@ -37,7 +37,10 @@ $router->get('/', static function (): void {
     if (is_logged_in()) {
         redirect(is_admin() ? '/admin' : '/dashboard');
     }
-    (new AuthController())->showLogin();
+    View::render('landing', [
+        'pageTitle' => 'Gym Tracker',
+        'isLandingPage' => true,
+    ], 'app');
 });
 
 $router->get('/login', [AuthController::class, 'showLogin']);
@@ -76,6 +79,8 @@ $router->post('/admin/exercises/update', [AdminController::class, 'updateExercis
 $router->post('/admin/exercises/delete', [AdminController::class, 'deleteExercise']);
 
 $router->get('/admin/members', [AdminController::class, 'members']);
+$router->get('/admin/members/create', [AdminController::class, 'createMember']);
+$router->post('/admin/members/store', [AdminController::class, 'storeMember']);
 $router->get('/admin/members/view', [AdminController::class, 'viewMember']);
 $router->post('/admin/members/role', [AdminController::class, 'updateRole']);
 $router->post('/admin/members/delete', [AdminController::class, 'deleteMember']);

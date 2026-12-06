@@ -200,6 +200,61 @@ final class AdminController
         ], 'app');
     }
 
+    public function createMember(): void
+    {
+        require_role('admin');
+
+        View::render('admin/members/form', [
+            'pageTitle' => 'Add Member',
+        ], 'app');
+        clear_old();
+    }
+
+    public function storeMember(): void
+    {
+        require_role('admin');
+        Csrf::verifyOrAbort();
+
+        $username = trim((string) ($_POST['username'] ?? ''));
+        $email = trim((string) ($_POST['email'] ?? ''));
+        $password = (string) ($_POST['password'] ?? '');
+        $confirmPassword = (string) ($_POST['confirm_password'] ?? '');
+
+        set_old(['username' => $username, 'email' => $email]);
+
+        $errors = [];
+        if ($username === '' || !preg_match('/^[a-zA-Z0-9_.-]{3,30}$/', $username)) {
+            $errors[] = 'Username must be 3-30 characters and contain only letters, numbers, dots, underscores, or hyphens.';
+        }
+        if ($email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 120) {
+            $errors[] = 'Please provide a valid email address.';
+        }
+        if (strlen($password) < 8) {
+            $errors[] = 'Password must be at least 8 characters long.';
+        }
+        if ($password !== $confirmPassword) {
+            $errors[] = 'Password confirmation does not match.';
+        }
+        if (empty($errors)) {
+            if (User::existsUsername($username)) {
+                $errors[] = 'That username is already taken.';
+            }
+            if (User::existsEmail($email)) {
+                $errors[] = 'An account with that email address already exists.';
+            }
+        }
+
+        if (!empty($errors)) {
+            set_flash('error', implode(' ', $errors));
+            redirect('/admin/members/create');
+        }
+
+        User::create($username, $email, password_hash($password, PASSWORD_DEFAULT), 'member');
+        clear_old();
+        set_flash('success', 'Member account for ' . $username . ' created successfully.');
+        redirect('/admin/members');
+    }
+
     public function viewMember(): void
     {
         require_role('admin');

@@ -1,29 +1,4 @@
 <div class="auth-layout">
-    <section class="auth-hero card card-soft">
-        <span class="badge badge-green">Cgym Workout Tracker System</span>
-        <h1 class="auth-hero-title">Train smarter. Log every rep. Track real progress.</h1>
-        <p class="auth-hero-copy">
-            A clean, structured workspace to log strength and conditioning sessions, browse the exercise library, and monitor your consistency over time.
-        </p>
-
-        <div class="auth-highlights">
-            <div class="highlight-item">
-                <span class="highlight-dot"></span>
-                <div>
-                    <strong>Structured Workout Logs</strong>
-                    <p>Record exercises, sets, reps, load in kg, and session notes in seconds.</p>
-                </div>
-            </div>
-            <div class="highlight-item">
-                <span class="highlight-dot"></span>
-                <div>
-                    <strong>Real Database Analytics</strong>
-                    <p>Weekly/monthly targets, exercise frequency, and total training time.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
     <section class="auth-card card">
         <h2 class="page-title">Sign In</h2>
         <p class="page-subtitle">Enter your email or username and password to continue.</p>

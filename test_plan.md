@@ -1,167 +1,151 @@
-# Gym Workout Tracker — Test Plan
+# Software Testing Plan — Gym Workout Tracker
 
-This test plan covers 24 functional, security, API, and responsive UI test cases for the **Gym Workout Tracker** application.
+## A. Introduction
 
----
+This plan describes manual verification of the Gym Workout Tracker's implemented behavior. Testing checks that core workflows and saved data behave reliably, forms are usable, and role and ownership restrictions protect member and administrator areas. Cases are plans only; no execution results are claimed here.
 
-## 1. Authentication & Session Management
+## B. Testing objectives
 
-### TC-01: Member Registration (Valid Input)
-- **Precondition**: Not signed in. Database initialized with `schema.sql`.
-- **Steps**:
-  1. Navigate to `/register`.
-  2. Enter a unique username (`test_member`), valid email (`test_member@example.com`), password (`TestPass123!`), and matching confirmation.
-  3. Submit the form.
-- **Expected Result**: Account is created in `users` with `role = 'member'` and a bcrypt `password_hash`. User is redirected to `/dashboard` with a welcome banner.
+- Verify user registration and login, authentication and authorization.
+- Verify workout management, exercise management, progress tracking, and database operations.
+- Verify server-side and browser form validation, error handling, and administrator permissions.
+- Check usability, responsive layout, and supported browser compatibility.
+- Check security controls visible in the application, including CSRF protection, session behavior, input handling, and record ownership.
 
-### TC-02: Registration Validation (Duplicate Email / Weak Password)
-- **Precondition**: `yves@gmail.com` already exists.
-- **Steps**:
-  1. Navigate to `/register`.
-  2. Submit `yves@gmail.com` or a password shorter than 8 characters, or mismatched confirmation.
-- **Expected Result**: Registration is rejected; clear error message is shown; no duplicate user row is inserted.
+## C. Testing scope
 
-### TC-03: Member Login & Session Regeneration
-- **Steps**:
-  1. Navigate to `/login`.
-  2. Enter `yves@gmail.com` and `Member123!`.
-  3. Submit the form.
-- **Expected Result**: Password verified via `password_verify()`, session ID regenerated via `session_regenerate_id(true)`, and user redirected to `/dashboard`.
+1. **Functional:** guest, member, and admin workflows and route behavior.
+2. **Authentication:** registration, login, logout, session persistence, and password change.
+3. **Database:** valid inserts/updates/deletes, constraints, foreign-key behavior, and persistence after reload.
+4. **Input validation:** required fields, format, duplicates, numeric ranges, and invalid IDs.
+5. **Authorization:** guest/member/admin route permissions and per-user workout ownership.
+6. **Usability:** navigation, labels, feedback, confirmations, and empty/error states.
+7. **Security:** CSRF checks on protected POST operations, role checks, session handling, and safe output rendering.
+8. **Compatibility:** test the selected current browsers and viewport sizes listed in the environment record.
+9. **Error handling:** missing routes/records and unavailable database response.
 
-### TC-04: Login Failure with Invalid Credentials
-- **Steps**:
-  1. Navigate to `/login`.
-  2. Enter `yves@gmail.com` and an incorrect password (`WrongPass!`).
-- **Expected Result**: Redirected back to `/login` with generic error alert; no session created.
+The current app implements workout create, read, update, and delete, exercise CRUD, member role changes/deletion, session-based goals, and progress summaries. Goals are session-based rather than persisted in a database table. No automated test suite is present in the repository. This is a manual plan, not an assertion that every security property has been audited.
 
-### TC-05: Admin Login & Role-Based Redirect
-- **Steps**:
-  1. Navigate to `/login`.
-  2. Enter `admin@gmail.com` and `Admin123!`.
-  3. Submit the form.
-- **Expected Result**: Administrator is authenticated and redirected directly to `/admin`.
+## D. Testing environment
 
-### TC-06: Secure Logout
-- **Steps**:
-  1. While signed in as a member or admin, click **Logout** in the top header.
-  2. Attempt to visit `/dashboard` or `/admin` immediately afterward.
-- **Expected Result**: Session and session cookie are destroyed; user is redirected to `/login`; accessing protected routes redirects back to `/login`.
+Fill these values for the actual test run; do not infer them from this template.
 
----
+| Item | Planned / recorded value |
+|---|---|
+| Operating system | `[record OS and version]` |
+| Browser(s) | `[record browser and version]` |
+| Web server | Apache via XAMPP or equivalent; `[record version/configuration]` |
+| PHP | PHP 8.0+ with PDO and `pdo_mysql`; `[record exact version]` |
+| Database server | MySQL 8.0+ or MariaDB 10.4+; `[record exact version]` |
+| Testing database | Dedicated disposable `gym_workout_tracker` test database imported from `database/schema.sql`; optional seed import only when acceptable because it clears rows |
+| Member test account | `testmember` / `testmember@example.com` / `TestPass123!` (fictional; create during run) |
+| Second member | `testmember2` / `testmember2@example.com` / `TestPass123!` (fictional) |
+| Admin test account | `[create/promote a dedicated test account; never use a production account]` |
+| Base URL | `[for example, http://localhost/gym_workout_tracker/public/]` |
 
-## 2. Navigation & Layout Compliance
+## E. Screenshots
 
-### TC-07: Member Horizontal Top Navigation
-- **Steps**: Sign in as `yves250` (`member`). Inspect the top header on desktop (`>= 1024px`).
-- **Expected Result**: Single sticky white header (~75px high) displaying Gym Tracker logo on left, tabs **Home**, **Workouts**, **Exercises**, **Progress**, **Profile** in center, and avatar + `yves250` + **Logout** on right. Active tab uses green styling.
+Screenshots of the main application pages have already been captured and are stored in `docs/screenshots/`. The README contains the page-to-file list and links. Use these as visual reference evidence when they apply to a test case; they do not by themselves confirm that a test passed. Record each case's actual result and status after executing it.
 
-### TC-08: Administrator Horizontal Top Navigation
-- **Steps**: Sign in as `admin` (`admin`). Inspect the top header on desktop (`>= 1024px`).
-- **Expected Result**: Single sticky white header displaying Gym Tracker logo + Admin badge on left, tabs **Home**, **Exercises**, **Members**, **Profile** in center, and avatar + `admin` + **Logout** on right.
+## F. Test cases
 
-### TC-09: Sidebar Absence Verification
-- **Steps**: Visit all member pages and all admin pages on desktop and mobile viewports.
-- **Expected Result**: Zero sidebars or secondary vertical navigation bars exist anywhere in the DOM or layout.
+Run with a clean or disposable test database where appropriate. Obtain a fresh CSRF token from each form before submitting POST requests. “Actual Result” is intentionally blank and every case starts as **Not Run**. Mark unsupported functionality **N/A**; current code supports all core cases below unless noted.
 
-### TC-10: Responsive Mobile Navigation & Zero Horizontal Overflow
-- **Steps**: Resize browser to `375px` width (mobile). Click the hamburger menu button.
-- **Expected Result**: Desktop center nav collapses cleanly; hamburger toggles mobile drawer showing user badge, all role-appropriate navigation links, and Logout button. `document.documentElement.scrollWidth <= window.innerWidth` (no horizontal overflow).
+| Test ID | Module | Test Scenario | Preconditions | Test Steps | Test Data | Expected Result | Actual Result | Status |
+|---|---|---|---|---|---|---|---|---|
+| TC-01 | Authentication | Successful member registration | Guest; database available; email/username unused | Open `/register`; fill fields; submit | `newmember1`, `newmember1@example.com`, `TestPass123!` twice | Account is created with member role, session begins, and browser redirects to `/dashboard`; user row is stored with password hash |  | Not Run |
+| TC-02 | Authentication | Registration with existing email | Existing account for email | Open register; enter a new username and existing email; submit | `newmember2`; existing `newmember1@example.com` | Registration is rejected with duplicate-email feedback; no second account is created |  | Not Run |
+| TC-03 | Authentication | Registration with invalid email | Guest | Submit registration with malformed email and otherwise valid fields | `badmail`, `invalid-email`, `TestPass123!` | Registration is rejected with validation feedback; no user row is inserted |  | Not Run |
+| TC-04 | Authentication | Login with valid credentials | Existing test member; logged out | Open `/login`; enter email and password; submit | `testmember@example.com`, `TestPass123!` | Session starts and member is redirected to `/dashboard` |  | Not Run |
+| TC-05 | Authentication | Login with incorrect password | Existing test member; logged out | Submit valid identifier with incorrect password | `testmember`, `WrongPass123!` | Login is rejected; user remains unauthenticated and receives invalid-credentials feedback |  | Not Run |
+| TC-06 | Authentication | Login with empty fields | Guest | Submit login with both fields empty (disable browser validation if needed) | Empty identifier/password | Server rejects request with required-fields feedback; no authenticated session |  | Not Run |
+| TC-07 | Authentication | Logout successfully | Signed in as test member | Submit the logout form; revisit `/dashboard` | Active member session | Session/cookie is cleared; user is redirected to login and cannot reopen protected page without signing in |  | Not Run |
+| TC-08 | Member | Member accesses dashboard | Signed in as member | Open `/dashboard`; note summary and goals; refresh | `testmember` | Member dashboard renders without 403 and shows member-specific summary/goals |  | Not Run |
+| TC-09 | Workout | Member creates a workout | Signed in as member; at least one exercise exists | Open `/workouts/create`; enter date/duration/notes and one exercise row; save | Today; 45 min; `Upper body training`; Bench Press; 3 sets, 10 reps, 20 kg | Redirects to workout detail; workout and set rows persist and belong to current user |  | Not Run |
+| TC-10 | Workout | Submit workout with missing required data | Signed in as member | Open create form; leave date or exercise selection missing; submit | Blank date or exercise ID | Validation feedback is shown; invalid workout is not stored |  | Not Run |
+| TC-11 | Workout | Edit an existing workout | Signed in as owner; workout exists | Open its edit form; change notes/duration or set values; save; reload detail | Change duration from 45 to 50; notes `Updated session` | Updated values and set details persist; unrelated users' records remain unchanged |  | Not Run |
+| TC-12 | Workout | Delete an existing workout | Signed in as owner; disposable workout exists | Submit its delete form and confirm; inspect list/database | Workout created in TC-09 | Workout disappears from list and database; associated sets cascade-delete |  | Not Run |
+| TC-13 | Workout | View workout history | Signed in as member; at least one workout exists | Open `/workouts`; inspect rows and use a date/search filter | Existing workout date and note keyword | Matching own workouts appear; clearing filters restores list; other users' workouts are absent |  | Not Run |
+| TC-14 | Workout | Record exercise sets | Signed in as member; exercise exists | Create workout with one exercise row; inspect detail page | Bench Press, 3 sets, 10 reps, 20 kg | Detail shows exercise, sets/reps/weight and calculated volume of 600 kg for that entry |  | Not Run |
+| TC-15 | Authorization | Member attempts another member's workout | Two members; known workout ID owned by second account | Sign in as first member; request `/workouts/view?id={second_member_workout_id}` and edit URL | Second member's workout ID | Workout details are not disclosed; response renders not-found behavior (404) |  | Not Run |
+| TC-16 | Exercise | Member views available exercises | Signed in as member; exercises exist | Open `/exercises`; search a name and filter muscle group | `Bench`; `Chest` | Matching exercise cards appear with name/group/description; filters can be cleared |  | Not Run |
+| TC-17 | Exercise Admin | Administrator adds exercise | Signed in as admin | Open admin exercise create form; submit valid unique entry | `Test Bench Press`; `Chest`; `Fictional test description.` | New exercise is saved and appears in admin list and member library |  | Not Run |
+| TC-18 | Exercise Admin | Administrator edits exercise | Signed in as admin; disposable exercise exists | Open edit page; change description; save and reload | Change description to `Updated test description.` | Updated exercise fields persist |  | Not Run |
+| TC-19 | Exercise Admin | Administrator deletes unused exercise | Signed in as admin; disposable exercise is not referenced | Submit delete form and confirm; reload list | TC-17 exercise with no workout references | Exercise is removed. If referenced, delete is restricted and app reports failure rather than removing it |  | Not Run |
+| TC-20 | Authorization | Member opens administrator-only page | Signed in as member | Request `/admin` and `/admin/exercises` directly | Member session | Access is denied (403); no admin data/actions are shown |  | Not Run |
+| TC-21 | Progress | Member views progress information | Signed in as member; workouts exist | Open `/progress`; compare totals to test data | TC-09 workout plus any other test workouts | Summary, monthly stats, and history reflect only current member's stored workouts and sets |  | Not Run |
+| TC-22 | Profile | Member updates profile | Signed in as member | Open `/profile`; change username/email to unused values; submit; reload | `testmember_updated`, `testmember.updated@example.com` | Profile and session display new values; new login identifier works |  | Not Run |
+| TC-23 | Profile | Submit invalid profile information | Signed in as member | Submit malformed email or invalid username | username `x`; email `not-an-email` | Server rejects update with validation feedback; stored profile stays unchanged |  | Not Run |
+| TC-24 | System | Application handles database connection failure | Local test configuration; stop DB or use invalid test DB credentials; restore afterward | Request landing or a DB-backed page; observe response; restore DB | Invalid test-only `GYM_DB_*` config | App returns HTTP 503 with service/database connection message; no raw credentials/stack trace displayed |  | Not Run |
+| TC-25 | Authentication | Guest attempts protected page | Logged out; fresh browser session | Request `/dashboard`, `/workouts`, `/admin` | No session cookie | Guest is redirected to `/login`; after login, role restrictions still apply |  | Not Run |
+| TC-26 | Compatibility / Usability | Navigation and responsive layout | Test environment configured; member/admin accounts available | Visit main pages at desktop and narrow mobile viewport; use nav, forms, tables, dialogs | Viewports: 1366×768 and 390×844; current Chrome/Firefox/Edge as available | No horizontal overflow that prevents use; navigation, controls, tables and dialogs remain usable; no broken assets or console errors |  | Not Run |
+| TC-27 | Admin Members | Administrator creates a member account | Signed in as admin; username and email are unused | Open `/admin/members`; select Add Member; enter valid account details; submit; find the account in the member list; sign in with the new credentials in a separate session | `newmember3`, `newmember3@example.com`, `TestPass123!` | Account is created with member role and a password hash; admin remains signed in; new member can sign in and reaches `/dashboard` |  | Not Run |
 
----
+### Additional recommended checks
 
-## 3. Member Dashboard, Profile & Goals
+- POST a state-changing form without a valid CSRF token; expect the request to be rejected. Repeat for workout, profile, and admin changes.
+- Verify admin exercise deletion is rejected for an exercise referenced by a workout set (foreign key `RESTRICT`).
+- Change goals, then sign out/sign back in and confirm the app's current session-based behavior: goals may reset because they are not persisted in database tables.
+- Test role change and member deletion only with disposable accounts; deleting a member also deletes their workouts and sets.
 
-### TC-11: Member Dashboard Real Statistics (Seeded User)
-- **Steps**: Sign in as `yves@gmail.com` and view `/dashboard`.
-- **Expected Result**: Displays `Welcome back, yves250`, exact count of `yves250`'s workouts (`10`), exact sum of training minutes (`565`), total exercise entries (`31`), recent workouts list, progress overview, and `+ Quick Log Workout` button.
+## G. Test data
 
-### TC-12: New Member Zero-State Dashboard
-- **Steps**: Sign in as `jordan@gmail.com` (0 workouts) and view `/dashboard`.
-- **Expected Result**: Statistics display `0` workouts, `0` minutes, `0` exercise entries, and helpful empty-state message with a `Log First Workout` CTA button.
+Use only fictional test data in a disposable database. Values below follow current form validation; create an administrator separately by controlled database setup or use an isolated seed database.
 
-### TC-13: Weekly & Monthly Goal Targets
-- **Steps**: On `/dashboard` or `/progress`, update Weekly target to `3` and Monthly target to `12`, then submit.
-- **Expected Result**: Progress bars recalculate immediately using real database workout counts for the current week and month, and a note clearly states targets are stored in the current session/browser.
+| Entity | Sample values |
+|---|---|
+| Member | Username `testmember`; email `testmember@example.com`; password `TestPass123!` |
+| Second member | Username `testmember2`; email `testmember2@example.com`; password `TestPass123!` |
+| Exercise | Name `Bench Press`; muscle group `Chest`; description `Chest strengthening exercise.` (Ensure name is unused because exercise names are unique.) |
+| Workout | Date: current date; notes `Upper body training.`; duration: 45 minutes |
+| Workout set | Exercise: Bench Press; reps: 10; weight: 20 kg; sets: 3 |
+| Invalid examples | Email `invalid-email`; username `x`; duration `0`; sets/reps `0`; weight `-1` |
 
-### TC-14: Member Profile View & Update
-- **Steps**:
-  1. Navigate to `/profile`.
-  2. Verify username, email, role (`Member`), and account creation date are shown.
-  3. Update username or email and submit.
-  4. Change password using valid current password and matching 8+ character new password.
-- **Expected Result**: Updated username/email immediately reflect in the top header and database; new password works on next login while old password fails.
+## H. Test execution procedure
 
----
+1. Prepare Apache, PHP 8.0+ with `pdo_mysql`, and MySQL 8.0+/MariaDB 10.4+; record exact versions and browsers above.
+2. Create a dedicated disposable testing database. Import `database/schema.sql`; use `database/seed.sql` only when its destructive reset behavior is acceptable. Configure `GYM_DB_*` and `GYM_BASE_URL` for the local environment.
+3. Create fictional member accounts through registration. Prepare a dedicated admin through controlled local database setup or a fresh seeded test database. Never use production accounts.
+4. Execute cases in ID order where practical. Start each case from its stated preconditions, obtain current CSRF fields, and use disposable records for deletion and failure scenarios.
+5. Enter observations in Actual Result, including response message, status code, visible state, and database persistence where relevant. Use the existing screenshots in `docs/screenshots/` as visual evidence where applicable. Capture additional test-specific screenshots only when the existing page images do not show the behavior being recorded.
+6. Set status to **Pass** only when observed behavior meets every expected result; otherwise set **Fail** and create a defect. Use **N/A** only when the case is not supported or cannot apply, with a reason recorded.
+7. Report defects using the template below and assign severity/priority with the project reviewer.
+8. After a fix is supplied, repeat the failed case and run related regression cases; record retest evidence and update defect status.
 
-## 4. Workout CRUD & Multi-Exercise Transactions
+## I. Defect report template
 
-### TC-15: Create Workout with Multiple Dynamic Exercise Rows
-- **Steps**:
-  1. Navigate to `/workouts/create`.
-  2. Enter date, duration (`55`), and notes (`Upper body strength`).
-  3. Select an exercise in row 1, enter sets (`4`), reps (`8`), weight (`75`).
-  4. Click **+ Add Exercise Row**, select a second exercise, enter sets (`3`), reps (`12`), weight (`20`), and submit.
-- **Expected Result**: One row is created in `workouts` and two rows in `workout_sets` inside a single PDO transaction; user is redirected to `/workouts/view?id=...` showing both exercises and computed total volume.
+| Field | Details |
+|---|---|
+| Defect ID | `[unique identifier]` |
+| Defect Title | `[short, specific summary]` |
+| Module | `[authentication/workouts/exercises/etc.]` |
+| Description | `[what happened and context]` |
+| Steps to Reproduce | `[numbered repeatable steps]` |
+| Expected Result | `[expected behavior]` |
+| Actual Result | `[observed behavior]` |
+| Severity | `[Critical / High / Medium / Low]` |
+| Priority | `[P1 / P2 / P3 / P4]` |
+| Status | `[Open / In Progress / Fixed / Retest / Closed]` |
 
-### TC-16: Dynamic Row Removal Guard
-- **Steps**: On `/workouts/create`, add a row, remove the second row, and attempt to remove the last remaining row.
-- **Expected Result**: Second row is removed cleanly; the last remaining row's **Remove** button is disabled so at least one exercise row remains.
+## J. Test summary
 
-### TC-17: Edit & Delete Own Workout
-- **Steps**:
-  1. Open `/workouts`, click **Edit** on a workout, modify duration and exercise sets/reps, and save.
-  2. Click **Delete** on the workout and confirm in the confirmation modal.
-- **Expected Result**: Edits persist transactionally in `workouts` and `workout_sets`; deletion removes the workout and cascades to `workout_sets`.
+Complete counts after execution. Do not count planned cases as passed.
 
-### TC-18: Search & Date Filter on Workouts
-- **Steps**: On `/workouts`, enter `"Squat"` in search and set `date_from` / `date_to` around November 2026, then submit.
-- **Expected Result**: Only `yves250`'s workouts matching `"Squat"` within the date range appear.
+| Metric | Count |
+|---|---:|
+| Total Test Cases | 27 |
+| Passed |  |
+| Failed |  |
+| Not Run | 27 |
+| Not Applicable |  |
 
----
+## K. Acceptance criteria
 
-## 5. Exercises, Progress & JSON API
-
-### TC-19: Exercise Library Search & Muscle-Group Filter
-- **Steps**: Navigate to `/exercises`. Type `"Press"` in search and select `"Chest"` in Muscle Group.
-- **Expected Result**: Fetch API queries `/api/exercises.php?q=Press&muscle_group=Chest` and updates the grid to matching Chest pressing exercises; clicking **View Details** opens the detail modal populated from `/api/exercises.php?id=...`.
-
-### TC-20: Progress Analytics Real SQL Aggregates
-- **Steps**: Navigate to `/progress` as `yves250`.
-- **Expected Result**: Displays real total workouts, total minutes, exercise entries, computed weekly frequency, frequently recorded exercises table, monthly statistics table, and full workout history matching database records.
-
-### TC-21: JSON API Endpoint Security & Responses
-- **Steps**:
-  1. Request `GET /api/exercises.php` while logged out.
-  2. Request `GET /api/exercises.php` while logged in.
-  3. Request `GET /api/exercises.php?id=99999` while logged in.
-- **Expected Result**: Logged-out request returns HTTP `401` JSON; logged-in request returns HTTP `200` JSON with `success: true` and `data` array; nonexistent ID returns HTTP `404` JSON.
-
----
-
-## 6. Authorization, Ownership & Admin Management
-
-### TC-22: Role Authorization & Workout Ownership Enforcement
-- **Steps**:
-  1. While signed in as member `yves250`, navigate directly to `/admin`, `/admin/exercises`, and `/admin/members`.
-  2. While signed in as `yves250`, visit `/workouts/view?id=11` or `/workouts/edit?id=11` (a workout belonging to `maya250`).
-- **Expected Result**: Admin routes return HTTP `403 Access Denied`; another member's workout returns HTTP `404` / access blocked and cannot be viewed, edited, or deleted.
-
-### TC-23: Admin Exercise CRUD & Delete Integrity Check
-- **Steps**:
-  1. Sign in as `admin`, go to `/admin/exercises`, add a new exercise (`Face Pulls`, `Shoulders`), edit it, and delete it.
-  2. Attempt to delete an exercise already logged in `workout_sets` (e.g., `Barbell Bench Press`).
-- **Expected Result**: New unused exercise is created, edited, and deleted cleanly. Deleting an exercise referenced by `workout_sets` is safely blocked with a clear explanatory error alert.
-
-### TC-24: Admin Member Inspection & Role Update
-- **Steps**:
-  1. Go to `/admin/members`, search for `maya`, and open **View Details**.
-  2. Verify no `password_hash` is ever displayed in HTML or tables.
-  3. Attempt to demote your own logged-in admin account on your own details page.
-- **Expected Result**: Member ID, username, email, role, registration date, and workout activity display cleanly; self-demotion is prevented with an error message; updating another user's role updates the database properly.
-
-### TC-25: Admin Member Deletion & Self-Delete Guard
-- **Steps**:
-  1. Sign in as `admin`, navigate to `/admin/members`, click **Delete** on a member (e.g., `jordan250`), and confirm in the modal.
-  2. Verify the member and any associated workouts are removed from the database.
-  3. Attempt to POST `/admin/members/delete` targeting your own `user_id`.
-- **Expected Result**: Member account is deleted cleanly (cascading to `workouts` and `workout_sets`) with a confirmation flash message; self-deletion is blocked with an error message.
+- Core member registration, login, and logout work with valid and invalid input handled clearly.
+- Members can perform supported workout operations and only access their own workout records.
+- Administrators can manage exercises and member accounts, including creating member accounts, subject to database integrity rules.
+- Workout, exercise, and profile data is stored and retrieved correctly; session-only goals are understood as temporary.
+- Guest access and role-protected routes enforce the documented permissions.
+- No unresolved Critical or High severity defects remain for the agreed project scope; lower-severity defects are reviewed and accepted by the project owner.
+- Main pages remain usable in the browsers and viewport sizes selected for the test environment.
+- Results and evidence are recorded, and this plan's summary reflects the actual test run.

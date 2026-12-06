@@ -2,7 +2,7 @@
 -- Run after database/schema.sql
 -- Demo Credentials:
 --   Admin:  admin@gmail.com  / Admin123!
---   Member: alex@gmail.com   / Member123!
+--   Member: yves@gmail.com   / Member123!
 --   Member: didier@gmail.com   / Member123!
 --   Member: jordan@gmail.com / Member123! (new member with 0 workouts)
 
@@ -24,17 +24,17 @@ SET FOREIGN_KEY_CHECKS = 1;
 -- --------------------------------------------------------
 INSERT INTO `users` (`user_id`, `username`, `email`, `password_hash`, `role`, `created_at`) VALUES
 (1, 'admin', 'admin@gmail.com', '$2y$10$N0/Jcsz8qMnMetohSIsoS.ssBX/JNBhlRPRVcKP7R9ZblhOP503te', 'admin', '2026-08-01 09:00:00'),
-(2, 'yves250', 'alex@gmail.com', '$2y$10$aLsu2.TLUJldLsDLfKnfNOIeP6IexhgnuqHYCcO3RX.gd5vJ33TKO', 'member', '2026-09-10 10:15:00'),
+(2, 'yves250', 'yves@gmail.com', '$2y$10$aLsu2.TLUJldLsDLfKnfNOIeP6IexhgnuqHYCcO3RX.gd5vJ33TKO', 'member', '2026-09-10 10:15:00'),
 (3, 'didier250', 'didier@gmail.com', '$2y$10$aLsu2.TLUJldLsDLfKnfNOIeP6IexhgnuqHYCcO3RX.gd5vJ33TKO', 'member', '2026-10-03 14:30:00'),
 (4, 'jordan250', 'jordan@gmail.com', '$2y$10$aLsu2.TLUJldLsDLfKnfNOIeP6IexhgnuqHYCcO3RX.gd5vJ33TKO', 'member', '2026-11-20 11:45:00'),
-(5, 'ella250', 'ella@gmail.com', '.TLUJldLsDLfKnfNOIeP6IexhgnuqHYCcO3RX.gd5vJ33TKO', 'member', '2026-11-21 08:20:00'),
-(6, 'noah250', 'noah@gmail.com', '.TLUJldLsDLfKnfNOIeP6IexhgnuqHYCcO3RX.gd5vJ33TKO', 'member', '2026-11-21 09:35:00'),
-(7, 'maya250', 'maya@gmail.com', '.TLUJldLsDLfKnfNOIeP6IexhgnuqHYCcO3RX.gd5vJ33TKO', 'member', '2026-11-22 10:10:00'),
-(8, 'liam250', 'liam@gmail.com', '.TLUJldLsDLfKnfNOIeP6IexhgnuqHYCcO3RX.gd5vJ33TKO', 'member', '2026-11-22 12:25:00'),
-(9, 'sara250', 'sara@gmail.com', '.TLUJldLsDLfKnfNOIeP6IexhgnuqHYCcO3RX.gd5vJ33TKO', 'member', '2026-11-23 07:50:00'),
-(10, 'ethan250', 'ethan@gmail.com', '.TLUJldLsDLfKnfNOIeP6IexhgnuqHYCcO3RX.gd5vJ33TKO', 'member', '2026-11-23 11:40:00'),
-(11, 'amina250', 'amina@gmail.com', '.TLUJldLsDLfKnfNOIeP6IexhgnuqHYCcO3RX.gd5vJ33TKO', 'member', '2026-11-24 08:15:00'),
-(12, 'leo250', 'leo@gmail.com', '.TLUJldLsDLfKnfNOIeP6IexhgnuqHYCcO3RX.gd5vJ33TKO', 'member', '2026-11-24 13:05:00'),
+(5, 'ella250', 'ella@gmail.com', '$2y$10$aLsu2.TLUJldLsDLfKnfNOIeP6IexhgnuqHYCcO3RX.gd5vJ33TKO', 'member', '2026-11-21 08:20:00'),
+(6, 'noah250', 'noah@gmail.com', '$2y$10$aLsu2.TLUJldLsDLfKnfNOIeP6IexhgnuqHYCcO3RX.gd5vJ33TKO', 'member', '2026-11-21 09:35:00'),
+(7, 'maya250', 'maya@gmail.com', '$2y$10$aLsu2.TLUJldLsDLfKnfNOIeP6IexhgnuqHYCcO3RX.gd5vJ33TKO', 'member', '2026-11-22 10:10:00'),
+(8, 'liam250', 'liam@gmail.com', '$2y$10$aLsu2.TLUJldLsDLfKnfNOIeP6IexhgnuqHYCcO3RX.gd5vJ33TKO', 'member', '2026-11-22 12:25:00'),
+(9, 'sara250', 'sara@gmail.com', '$2y$10$aLsu2.TLUJldLsDLfKnfNOIeP6IexhgnuqHYCcO3RX.gd5vJ33TKO', 'member', '2026-11-23 07:50:00'),
+(10, 'ethan250', 'ethan@gmail.com', '$2y$10$aLsu2.TLUJldLsDLfKnfNOIeP6IexhgnuqHYCcO3RX.gd5vJ33TKO', 'member', '2026-11-23 11:40:00'),
+(11, 'amina250', 'amina@gmail.com', '$2y$10$aLsu2.TLUJldLsDLfKnfNOIeP6IexhgnuqHYCcO3RX.gd5vJ33TKO', 'member', '2026-11-24 08:15:00'),
+(12, 'leo250', 'leo@gmail.com', '$2y$10$aLsu2.TLUJldLsDLfKnfNOIeP6IexhgnuqHYCcO3RX.gd5vJ33TKO', 'member', '2026-11-24 13:05:00'),
 (13, 'zoe250', 'zoe@gmail.com', '.TLUJldLsDLfKnfNOIeP6IexhgnuqHYCcO3RX.gd5vJ33TKO', 'member', '2026-11-25 09:30:00'),
 (14, 'sam250', 'sam@gmail.com', '.TLUJldLsDLfKnfNOIeP6IexhgnuqHYCcO3RX.gd5vJ33TKO', 'member', '2026-11-26 10:45:00');
 

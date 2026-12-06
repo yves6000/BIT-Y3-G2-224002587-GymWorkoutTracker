@@ -30,13 +30,20 @@
        1. Mobile Navigation Drawer
        ---------------------------------------------------------------------- */
     const mobileToggle = document.getElementById('mobileNavToggle');
-    const mobileDrawer = document.getElementById('mobileNavDrawer');
+    const mobileDrawer = document.getElementById('mobileNavDrawer') || document.getElementById('landingMobileNav');
 
     if (mobileToggle && mobileDrawer) {
         mobileToggle.addEventListener('click', function () {
             const isExpanded = mobileToggle.getAttribute('aria-expanded') === 'true';
             mobileToggle.setAttribute('aria-expanded', String(!isExpanded));
             mobileDrawer.hidden = isExpanded;
+        });
+
+        mobileDrawer.querySelectorAll('a').forEach(function (link) {
+            link.addEventListener('click', function () {
+                mobileDrawer.hidden = true;
+                mobileToggle.setAttribute('aria-expanded', 'false');
+            });
         });
     }
 

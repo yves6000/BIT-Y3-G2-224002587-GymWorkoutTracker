@@ -1,18 +1,4 @@
 <div class="auth-layout">
-    <section class="auth-hero card card-soft">
-        <span class="badge badge-green">Member Registration</span>
-        <h1 class="auth-hero-title">Start your training log today.</h1>
-        <p class="auth-hero-copy">
-            Create your personal Gym Workout Tracker account to build workout routines, track lifting volume, and hit your weekly training targets.
-        </p>
-        <ul class="auth-checklist">
-            <li>Unlimited workout session logging</li>
-            <li>Dynamic multi-exercise set tracking</li>
-            <li>Searchable exercise library by muscle group</li>
-            <li>Monthly and weekly training analytics</li>
-        </ul>
-    </section>
-
     <section class="auth-card card">
         <h2 class="page-title">Create Account</h2>
         <p class="page-subtitle">All new registrations start with a Member account.</p>

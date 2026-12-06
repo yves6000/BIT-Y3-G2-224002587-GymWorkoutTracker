@@ -17,11 +17,10 @@ $initials = user_initials($username);
             <a href="<?= e(url('/admin')) ?>" class="nav-link <?= is_active_nav('/admin', true) ? 'active' : '' ?>">Home</a>
             <a href="<?= e(url('/admin/exercises')) ?>" class="nav-link <?= is_active_nav('/admin/exercises') ? 'active' : '' ?>">Exercises</a>
             <a href="<?= e(url('/admin/members')) ?>" class="nav-link <?= is_active_nav('/admin/members') ? 'active' : '' ?>">Members</a>
-            <a href="<?= e(url('/admin/profile')) ?>" class="nav-link <?= is_active_nav('/admin/profile') ? 'active' : '' ?>">Profile</a>
         </nav>
 
         <div class="header-right desktop-user">
-            <a href="<?= e(url('/admin/profile')) ?>" class="user-pill" title="Administrator profile">
+            <a href="<?= e(url('/admin/profile')) ?>" class="user-pill <?= is_active_nav('/admin/profile') ? 'active' : '' ?>" title="Administrator profile" aria-label="View administrator profile for <?= e($username) ?>" <?= is_active_nav('/admin/profile') ? 'aria-current="page"' : '' ?>>
                 <span class="avatar-circle avatar-admin" aria-hidden="true"><?= e($initials) ?></span>
                 <span class="user-pill-name"><?= e($username) ?></span>
             </a>
@@ -38,17 +37,16 @@ $initials = user_initials($username);
 
     <div class="mobile-nav-drawer" id="mobileNavDrawer" hidden>
         <div class="container mobile-nav-inner">
-            <div class="mobile-user-banner">
+            <a href="<?= e(url('/admin/profile')) ?>" class="mobile-user-banner <?= is_active_nav('/admin/profile') ? 'active' : '' ?>" title="Administrator profile" <?= is_active_nav('/admin/profile') ? 'aria-current="page"' : '' ?>>
                 <span class="avatar-circle avatar-admin" aria-hidden="true"><?= e($initials) ?></span>
                 <div>
                     <div class="mobile-user-name"><?= e($username) ?></div>
                     <div class="mobile-user-role">Administrator</div>
                 </div>
-            </div>
+            </a>
             <a href="<?= e(url('/admin')) ?>" class="mobile-nav-link <?= is_active_nav('/admin', true) ? 'active' : '' ?>">Home</a>
             <a href="<?= e(url('/admin/exercises')) ?>" class="mobile-nav-link <?= is_active_nav('/admin/exercises') ? 'active' : '' ?>">Exercises</a>
             <a href="<?= e(url('/admin/members')) ?>" class="mobile-nav-link <?= is_active_nav('/admin/members') ? 'active' : '' ?>">Members</a>
-            <a href="<?= e(url('/admin/profile')) ?>" class="mobile-nav-link <?= is_active_nav('/admin/profile') ? 'active' : '' ?>">Profile</a>
             <form method="POST" action="<?= e(url('/logout')) ?>" class="mobile-logout-form">
                 <?= Csrf::field() ?>
                 <button type="submit" class="mobile-logout-btn">Logout</button>

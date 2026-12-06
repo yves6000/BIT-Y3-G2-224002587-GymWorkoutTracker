@@ -1,8 +1,9 @@
 <div class="page-header">
     <div>
         <h1 class="page-title">Manage Members</h1>
-        <p class="page-subtitle">View registered accounts, inspect training activity, and manage user roles.</p>
+        <p class="page-subtitle">Add member accounts, inspect training activity, and manage user roles.</p>
     </div>
+    <a href="<?= e(url('/admin/members/create')) ?>" class="btn btn-primary">Add Member</a>
 </div>
 
 <section class="card filter-card">
